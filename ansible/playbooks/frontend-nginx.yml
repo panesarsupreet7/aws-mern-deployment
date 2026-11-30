@@ -1,0 +1,53 @@
+---
+- name: Build TravelMemory frontend and configure Nginx
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Build React frontend
+      shell: |
+        cd /opt/TravelMemory/frontend
+        REACT_APP_BACKEND_URL=http://13.201.63.78:3001 npm run build
+      args:
+        creates: /opt/TravelMemory/frontend/build/index.html
+
+    - name: Configure Nginx for React
+      copy:
+        dest: /etc/nginx/sites-available/travelmemory
+        content: |
+          server {
+              listen 80;
+              server_name 13.201.63.78;
+
+              root /opt/TravelMemory/frontend/build;
+              index index.html;
+
+              location / {
+                  try_files $uri $uri/ /index.html;
+              }
+          }
+
+    - name: Enable TravelMemory Nginx site
+      file:
+        src: /etc/nginx/sites-available/travelmemory
+        dest: /etc/nginx/sites-enabled/travelmemory
+        state: link
+
+    - name: Remove default Nginx site
+      file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+
+    - name: Validate Nginx configuration
+      command: nginx -t
+
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted
+        enabled: true

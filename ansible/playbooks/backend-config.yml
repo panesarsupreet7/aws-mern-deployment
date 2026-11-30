@@ -1,0 +1,35 @@
+---
+- name: Configure and start TravelMemory backend
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Create backend environment file
+      copy:
+        dest: /opt/TravelMemory/backend/.env
+        owner: ubuntu
+        group: ubuntu
+        mode: '0600'
+        content: |
+          PORT=3001
+          MONGO_URI=mongodb://travelApp:TravelApp%40123@10.0.2.228:27017/travelmemory?authSource=travelmemory
+          CORS_ORIGIN=http://13.201.63.78
+          NODE_ENV=production
+
+    - name: Install backend dependencies
+      npm:
+        path: /opt/TravelMemory/backend
+        state: present
+
+    - name: Install PM2
+      npm:
+        name: pm2
+        global: yes
+
+    - name: Start backend using PM2
+      shell: |
+        cd /opt/TravelMemory/backend
+        pm2 start index.js --name travelmemory-backend
+        pm2 save
+      args:
+        creates: /home/ubuntu/.pm2/dump.pm2

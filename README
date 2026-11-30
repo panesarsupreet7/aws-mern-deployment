@@ -1,0 +1,329 @@
+
+# AWS MERN Application Deployment using Terraform and Ansible
+
+This project demonstrates the complete deployment of a MERN-based application on AWS using Terraform for Infrastructure as Code (IaC), Ansible for configuration management, MongoDB for database hosting, Node.js for backend services, React for frontend development, PM2 for backend process management, and Nginx for frontend hosting.
+
+---
+
+# Step 1 — Provision AWS Infrastructure using Terraform
+
+Terraform was used to provision the AWS infrastructure required for the MERN application deployment, including VPC, public and private subnets, Internet Gateway, NAT Gateway, route tables, Security Groups, IAM role and EC2 instances.
+
+**Important command**
+
+```bash
+cd terraform
+terraform init
+terraform validate
+terraform plan
+```
+
+![Terraform Plan](./screenshots/01-terraform-plan.png)
+
+**Verification**
+
+Terraform successfully initialized, validated the configuration, and generated the infrastructure deployment plan.
+
+---
+
+# Step 2 — Apply Terraform Configuration
+
+Terraform was used to deploy the AWS infrastructure based on the defined configuration.
+
+**Important command**
+
+```bash
+terraform apply
+```
+
+![Terraform Apply Successful](./screenshots/02-terraform-apply-success.png)
+
+**Verification**
+
+The Terraform deployment was successfully completed and the required AWS resources were provisioned.
+
+---
+
+# Step 3 — Verify EC2 Instances
+
+The EC2 instances were verified in the AWS Management Console after Terraform deployment.
+
+![EC2 Instances](./screenshots/03-ec2-instances.png)
+
+**Verification**
+
+The Web EC2 instance in the public subnet and Database EC2 instance in the private subnet were successfully provisioned.
+
+---
+
+# Step 4 — Verify VPC and Subnets
+
+The VPC and subnet configuration were verified in the AWS Management Console.
+
+![VPC and Subnets](./screenshots/04-vpc-subnets.png)
+
+**Verification**
+
+The VPC, public subnet and private subnet were successfully created to support the application architecture.
+
+---
+
+# Step 5 — Verify Security Groups
+
+Security Groups were configured to control inbound and outbound traffic for the Web EC2 and Database EC2 instances.
+
+![Security Groups](./screenshots/05-security-groups.png)
+
+**Verification**
+
+Security Groups were configured to control network access to the Web EC2 and Database EC2 instances.
+
+---
+
+# Step 6 — Verify SSH Access to Web EC2
+
+SSH connectivity to the Web EC2 instance was verified using the configured SSH key.
+
+**Important command**
+
+```bash
+ssh web-jump
+```
+
+![Web EC2 SSH Access](./screenshots/06-web-ec2-ssh.png)
+
+**Verification**
+
+SSH connectivity to the Web EC2 instance was successfully established.
+
+---
+
+# Step 7 — Verify Ansible Connectivity to Web EC2
+
+Ansible was used to verify connectivity to the Web EC2 instance before performing configuration management tasks.
+
+**Important command**
+
+```bash
+ansible web -i ansible/inventory/hosts.ini -m ping
+```
+
+![Ansible Web Connectivity](./screenshots/07-ansible-web-ping.png)
+
+**Verification**
+
+Ansible successfully connected to the Web EC2 instance and returned a successful ping response.
+
+---
+
+# Step 8 — Install Git, Node.js and npm using Ansible
+
+Ansible was used to automate the installation of Git, Node.js and npm on the Web EC2 instance.
+
+**Important command**
+
+```bash
+ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/webserver.yml
+```
+
+**Verification command**
+
+```bash
+node --version
+npm --version
+git --version
+```
+
+![Ansible Node Installation](./screenshots/08-ansible-node-install.png)
+
+**Verification**
+
+Git, Node.js and npm were successfully installed on the Web EC2 instance using Ansible.
+
+---
+
+# Step 9 — Verify Ansible Connectivity to Private DB EC2
+
+Ansible connectivity to the private Database EC2 instance was verified through the Web EC2 jump host.
+
+**Important command**
+
+```bash
+ansible db -i ansible/inventory/hosts.ini -m ping
+```
+
+![Ansible DB Connectivity](./screenshots/09-ansible-db-ping.png)
+
+**Verification**
+
+Ansible successfully connected to the private Database EC2 instance through the configured SSH ProxyJump.
+
+---
+
+# Step 10 — Install MongoDB using Ansible
+
+Ansible was used to automate MongoDB installation and configuration on the private Database EC2 instance.
+
+**Important command**
+
+```bash
+ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/mongodb.yml
+```
+
+**Verification command**
+
+```bash
+sudo systemctl status mongod
+```
+
+![MongoDB Installation](./screenshots/10-mongodb-installation.png)
+
+**Verification**
+
+MongoDB was successfully installed and configured on the private Database EC2 instance.
+
+---
+
+# Step 11 — Verify MongoDB Service
+
+The MongoDB service was verified after installation to ensure that the database service was running successfully.
+
+**Important command**
+
+```bash
+sudo systemctl status mongod
+```
+
+![MongoDB Service Started](./screenshots/11-mongodb-service-started.png)
+
+**Verification**
+
+The MongoDB service was running successfully on the private Database EC2 instance.
+
+---
+
+# Step 12 — Restart and Verify MongoDB
+
+MongoDB was restarted to verify the service configuration and service availability.
+
+**Important commands**
+
+```bash
+sudo systemctl restart mongod
+```
+
+```bash
+sudo systemctl status mongod
+```
+
+![MongoDB Restart Verified](./screenshots/12-mongodb-restart-verified.png)
+
+**Verification**
+
+MongoDB was successfully restarted and the service status was verified.
+
+---
+
+# Step 13 — Deploy TravelMemory Application using Ansible
+
+Ansible was used to automate the application deployment on the Web EC2 instance.
+
+The deployment included cloning the TravelMemory GitHub repository and installing the backend and frontend dependencies.
+
+**Important command**
+
+```bash
+ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/deploy-app.yml
+```
+
+![Application Deployment](./screenshots/13-app-deployment-playbook.png)
+
+**Verification**
+
+The TravelMemory application repository and required dependencies were successfully deployed on the Web EC2 instance using Ansible.
+
+---
+
+# Step 14 — Configure Backend and PM2
+
+The Node.js backend was configured to connect to MongoDB hosted on the private Database EC2 instance.
+
+Backend configuration included environment configuration, MongoDB connection URI, CORS configuration, backend dependency installation and PM2 process management.
+
+**Important command**
+
+```bash
+ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/backend-config.yml
+```
+
+**Verification commands**
+
+```bash
+pm2 status
+```
+
+```bash
+pm2 logs travelmemory-backend
+```
+
+![Backend Configuration](./screenshots/14-backend-config.png)
+
+**Verification**
+
+The backend was configured and deployed on the Web EC2 instance using Ansible and PM2.
+
+---
+
+# Step 15 — Configure Frontend and Nginx
+
+Ansible was used to automate frontend build and Nginx configuration on the Web EC2 instance.
+
+The deployment included installing Nginx, building the React frontend, configuring Nginx to serve the frontend, enabling the Nginx site, validating the configuration and restarting the Nginx service.
+
+**Important command**
+
+```bash
+ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/frontend-nginx.yml
+```
+
+**Verification commands**
+
+```bash
+sudo nginx -t
+```
+
+```bash
+sudo systemctl status nginx
+```
+
+![Frontend Nginx Deployment](./screenshots/15-frontend-nginx-deployment.png)
+
+**Verification**
+
+The React frontend was successfully built and Nginx was configured to serve the application.
+
+---
+
+# Step 16 — Verify Frontend Running
+
+The deployed TravelMemory application was accessed through the Web EC2 public IP address using a web browser.
+
+**Application URL**
+
+```text
+http://13.201.63.78
+```
+
+![Frontend Running](./screenshots/16-frontend-running.png)
+
+![Backend Health check](./screenshots/17-backend-health-check.png)
+
+**Verification**
+
+The TravelMemory frontend was successfully accessible through the Web EC2 public IP address and was served through Nginx.
+
+---
+
+**Conclusion**
+
+This project demonstrates an end-to-end AWS infrastructure provisioning and application deployment workflow using Terraform and Ansible. Terraform was used to provision the AWS infrastructure, while Ansible automated server configuration, MongoDB installation, application deployment, backend configuration and frontend deployment using Nginx.
