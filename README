@@ -18,7 +18,7 @@ terraform validate
 terraform plan
 ```
 
-![Terraform Plan](./screenshots/01-terraform-plan.png)
+![Terraform Plan](./screenshots/01-Terraform-plan.png)
 
 **Verification**
 
@@ -36,7 +36,7 @@ Terraform was used to deploy the AWS infrastructure based on the defined configu
 terraform apply
 ```
 
-![Terraform Apply Successful](./screenshots/02-terraform-apply-success.png)
+![Terraform Apply Successful](./screenshots/02-terraform-apply.png)
 
 **Verification**
 
@@ -60,7 +60,7 @@ The Web EC2 instance in the public subnet and Database EC2 instance in the priva
 
 The VPC and subnet configuration were verified in the AWS Management Console.
 
-![VPC and Subnets](./screenshots/04-vpc-subnets.png)
+![VPC and Subnets](./screenshots/04-vpc-network.png)
 
 **Verification**
 
@@ -90,7 +90,7 @@ SSH connectivity to the Web EC2 instance was verified using the configured SSH k
 ssh web-jump
 ```
 
-![Web EC2 SSH Access](./screenshots/06-web-ec2-ssh.png)
+![Web EC2 SSH Access](./screenshots/06-ssh-web-server.png)
 
 **Verification**
 
@@ -108,7 +108,7 @@ Ansible was used to verify connectivity to the Web EC2 instance before performin
 ansible web -i ansible/inventory/hosts.ini -m ping
 ```
 
-![Ansible Web Connectivity](./screenshots/07-ansible-web-ping.png)
+![Ansible Web Connectivity](./screenshots/07-ansible-ping.png)
 
 **Verification**
 
@@ -134,7 +134,7 @@ npm --version
 git --version
 ```
 
-![Ansible Node Installation](./screenshots/08-ansible-node-install.png)
+![Ansible Node Installation](./screenshots/08-mongodb-install.png)
 
 **Verification**
 
@@ -152,7 +152,7 @@ Ansible connectivity to the private Database EC2 instance was verified through t
 ansible db -i ansible/inventory/hosts.ini -m ping
 ```
 
-![Ansible DB Connectivity](./screenshots/09-ansible-db-ping.png)
+![Ansible DB Connectivity](./screenshots/09-ansible-db-connectivity.png)
 
 **Verification**
 
@@ -176,7 +176,7 @@ ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/mongodb.yml
 sudo systemctl status mongod
 ```
 
-![MongoDB Installation](./screenshots/10-mongodb-installation.png)
+![MongoDB Installation](./screenshots/10-mongodb-install.png)
 
 **Verification**
 
@@ -194,7 +194,7 @@ The MongoDB service was verified after installation to ensure that the database 
 sudo systemctl status mongod
 ```
 
-![MongoDB Service Started](./screenshots/11-mongodb-service-started.png)
+![MongoDB Service Started](./screenshots/11-mongodb-service-status.png)
 
 **Verification**
 
@@ -236,7 +236,7 @@ The deployment included cloning the TravelMemory GitHub repository and installin
 ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/deploy-app.yml
 ```
 
-![Application Deployment](./screenshots/13-app-deployment-playbook.png)
+![Application Deployment](./screenshots/13-app-repository-deployed.png)
 
 **Verification**
 
@@ -315,8 +315,8 @@ http://13.201.63.78
 ```
 
 ![Frontend Running](./screenshots/16-frontend-running.png)
+![Backend Health Check](./screenshots/16-backend-health-check.png)
 
-![Backend Health check](./screenshots/17-backend-health-check.png)
 
 **Verification**
 
